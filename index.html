@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b65">
+<title>Administración de Iglesia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#173b65;--blue:#2878c7;--bg:#f3f6fa;--card:#fff;--ink:#172536;--muted:#68788b;--line:#e4eaf1;--green:#16845b;--red:#c14d4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#173b65,#245b91);color:#fff;padding:22px 18px 20px}
+.head{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
+h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#d8e7f5;font-size:13px}
+nav{max-width:980px;margin:14px auto 0;display:flex;gap:7px;overflow:auto;padding-bottom:2px}
+nav button{border:1px solid #ffffff40;background:#ffffff12;color:#fff;border-radius:10px;padding:9px 13px;white-space:nowrap;font-weight:600}
+nav button.active{background:#fff;color:var(--navy)}
+main{max-width:980px;margin:18px auto;padding:0 14px 35px}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 2px 8px #102b4610}
+.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:5px}
+.section-title{font-size:18px;margin:22px 0 11px}
+.activity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.activity{display:flex;align-items:center;gap:12px}.activity .emoji{font-size:25px;background:#edf4fb;border-radius:12px;width:45px;height:45px;display:grid;place-items:center}.activity strong{display:block}.activity small{color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-weight:600;font-size:13px;color:#405267;display:block;margin-bottom:6px}
+input,select{width:100%;border:1px solid #cfd9e4;border-radius:10px;padding:12px;background:white;color:var(--ink);font:inherit}
+button.primary,.secondary,.danger{border:0;border-radius:10px;padding:11px 15px;font:600 14px system-ui;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf1f8;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}
+.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chart{width:100%;height:230px;display:block}.chart-wrap{overflow:hidden}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+.table-wrap{overflow:auto}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#edf4fb;color:var(--navy);font-size:12px;font-weight:700}
+.trend{font-weight:700}.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--muted)}
+.goal-row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;margin:10px 0}
+.note{background:#fff8e8;border:1px solid #f2dfb5;color:#75551c;border-radius:12px;padding:11px 13px;font-size:13px;margin:12px 0}
+.empty{color:var(--muted);padding:18px;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.activity-grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>*:last-child{grid-column:1/-1}.stat strong{font-size:23px}header{padding-top:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head"><div class="logo">⛪</div><div><h1>Administración de Iglesia</h1><p>Control personal de asistencia · Registro local y privado</p></div></div>
+ <nav>
+  <button class="active" data-tab="inicio">Inicio</button>
+  <button data-tab="registro">Registrar asistencia</button>
+  <button data-tab="historial">Historial</button>
+  <button data-tab="estadisticas">Estadísticas</button>
+  <button data-tab="ajustes">Metas y respaldo</button>
+ </nav>
+</header>
+<main>
+<section id="inicio" class="view active">
+ <div class="grid">
+  <div class="card stat"><small>Asistencias este mes</small><strong id="monthTotal">0</strong></div>
+  <div class="card stat"><small>Asistencias este año</small><strong id="yearTotal">0</strong></div>
+  <div class="card stat"><small>Registros este mes</small><strong id="monthRecords">0</strong></div>
+  <div class="card stat"><small>Promedio por reunión</small><strong id="monthAverage">0</strong></div>
+ </div>
+ <h2 class="section-title">Actividades principales</h2>
+ <div class="activity-grid" id="activityCards"></div>
+ <h2 class="section-title">Tendencia mensual</h2>
+ <div class="card chart-wrap"><div class="muted" style="font-size:13px;margin-bottom:6px">Total de asistencias por mes del año actual</div><svg id="homeChart" class="chart" viewBox="0 0 700 230" role="img" aria-label="Gráfico de asistencias"></svg></div>
+ <div id="homeTrend" class="note"></div>
+</section>
+
+<section id="registro" class="view">
+ <h2 class="section-title" style="margin-top:4px">Registrar asistencia</h2>
+ <div class="card">
+  <form id="attendanceForm">
+   <div><label for="activity">Actividad</label><select id="activity" required></select></div>
+   <div><label for="date">Fecha</label><input id="date" type="date" required></div>
+   <div><label for="count">Cantidad de asistentes</label><input id="count" type="number" min="0" step="1" placeholder="Ej. 45" required></div>
+   <div style="align-self:end"><button class="primary" type="submit" style="width:100%" id="saveBtn">Guardar asistencia</button></div>
+  </form>
+  <div class="muted" style="font-size:12px;margin-top:10px">Se guarda un registro por actividad y fecha. Si vuelves a registrar la misma actividad en la misma fecha, se actualizará el dato anterior.</div>
+  <div id="formMessage" aria-live="polite"></div>
+ </div>
+ <h2 class="section-title">Últimos registros</h2>
+ <div class="card table-wrap"><table><thead><tr><th>Fecha</th><th>Actividad</th><th>Asistentes</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+</section>
+
+<section id="historial" class="view">
+ <h2 class="section-title" style="margin-top:4px">Historial de asistencia</h2>
+ <div class="filters card">
+  <div><label for="historyMode">Ver por</label><select id="historyMode"><option value="week">Semana</option><option value="month" selected>Mes</option><option value="year">Año</option></select></div>
+  <div><label for="historyDate">Fecha de referencia</label><input type="date" id="historyDate"></div>
+  <div><label for="historyActivity">Actividad</label><select id="historyActivity"><option value="all">Todas</option></select></div>
+ </div>
+ <div class="grid" style="margin-bottom:12px">
+  <div class="card stat"><small>Total de asistencias</small><strong id="historyTotal">0</strong></div>
+  <div class="card stat"><small>Reuniones registradas</small><strong id="historyCount">0</strong></div>
+  <div class="card stat"><small>Promedio por reunión</small><strong id="historyAvg">0</strong></div>
+  <div class="card stat"><small>Comparación anterior</small><strong id="historyChange">—</strong></div>
+ </div>
+ <div class="card table-wrap"><table><thead><tr><th>Fecha</th><th>Actividad</th><th>Asistentes</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div>
+</section>
+
+<section id="estadisticas" class="view">
+ <h2 class="section-title" style="margin-top:4px">Estadísticas y crecimiento</h2>
+ <div class="filters card">
+  <div><label for="statsYear">Año</label><select id="statsYear"></select></div>
+  <div><label for="statsActivity">Actividad</label><select id="statsActivity"><option value="all">Todas las actividades</option></select></div>
+  <div><label for="statsCompare">Comparar</label><select id="statsCompare"><option value="month">Mes anterior</option><option value="year">Año anterior</option></select></div>
+ </div>
+ <div class="card chart-wrap"><strong>Asistencia por mes</strong><svg id="statsChart" class="chart" viewBox="0 0 700 230"></svg></div>
+ <h2 class="section-title">Resumen por actividad</h2>
+ <div class="card table-wrap"><table><thead><tr><th>Actividad</th><th>Total</th><th>Promedio</th><th>Tendencia</th></tr></thead><tbody id="statsRows"></tbody></table></div>
+ <div class="note">La aplicación suma las asistencias registradas. Una misma persona puede contarse en varias reuniones; por eso estas cifras representan asistencias acumuladas, no personas únicas.</div>
+</section>
+
+<section id="ajustes" class="view">
+ <h2 class="section-title" style="margin-top:4px">Metas de asistencia</h2>
+ <div class="card"><p class="muted" style="margin-top:0">Define una meta por reunión. Es opcional y puedes cambiarla cuando quieras.</p><div id="goals"></div><button class="primary" id="saveGoals">Guardar metas</button></div>
+ <h2 class="section-title">Copia de seguridad</h2>
+ <div class="card">
+  <p style="margin-top:0">Tus registros se guardan en este dispositivo. Exporta una copia para conservarlos o trasladarlos a otro teléfono.</p>
+  <div class="actions"><button class="primary" id="exportBtn">Exportar respaldo</button><button class="secondary" id="importBtn">Importar respaldo</button><input id="importFile" type="file" accept="application/json" hidden></div>
+  <div id="backupMessage" class="muted" style="font-size:13px;margin-top:10px"></div>
+  <div class="note">Privacidad: no hay cuentas ni sincronización automática. No borres los datos del navegador sin antes exportar un respaldo.</div>
+ </div>
+</section>
+</main>
+<footer>Administración de Iglesia · Tus datos permanecen en este dispositivo</footer>
+<script>
+const ACTIVITIES=[
+ {id:'dominical',name:'Reunión dominical',emoji:'⛪'},
+ {id:'altar',name:'Altar Familiar',emoji:'🏠'},
+ {id:'oracion',name:'Reunión de Oración',emoji:'🙏'},
+ {id:'grupo',name:'Grupo en Casa',emoji:'📖'}
+];
+const KEY='iglesia_attendance_v1', GOALS='iglesia_goals_v1';
+let records=loadRecords(), goals=JSON.parse(localStorage.getItem(GOALS)||'{}');
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const fmt=n=>Number(n||0).toLocaleString('es-ES');
+const activityName=id=>ACTIVITIES.find(a=>a.id===id)?.name||id;
+function loadRecords(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(records))}
+function dateObj(s){return new Date(s+'T12:00:00')}
+function sum(arr){return arr.reduce((a,r)=>a+Number(r.count),0)}
+function avg(arr){return arr.length?Math.round(sum(arr)/arr.length):0}
+function periodBounds(mode,ref){
+ const d=dateObj(ref), start=new Date(d), end=new Date(d);
+ if(mode==='week'){let day=(d.getDay()+6)%7;start.setDate(d.getDate()-day);end.setDate(start.getDate()+6)}
+ if(mode==='month'){start.setDate(1);end.setMonth(start.getMonth()+1,0)}
+ if(mode==='year'){start.setMonth(0,1);end.setMonth(11,31)}
+ return [start.toLocaleDateString('en-CA'),end.toLocaleDateString('en-CA')];
+}
+function within(r,b){return r.date>=b[0]&&r.date<=b[1]}
+function totalFor(mode,ref,activity='all'){let b=periodBounds(mode,ref);return records.filter(r=>within(r,b)&&(activity==='all'||r.activity===activity))}
+function changeText(current,previous){
+ if(!previous.length&&!current.length)return '—';
+ let a=sum(current),b=sum(previous);
+ if(b===0)return a>0?'Nuevo registro':'—';
+ let pct=Math.round((a-b)/b*100);
+ return (pct>0?'+':'')+pct+'%';
+}
+function trendClass(t){return t==='—'?'flat':t.startsWith('+')?'up':t==='0%'?'flat':'down'}
+function fillSelects(){
+ $('activity').innerHTML=ACTIVITIES.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+ $('historyActivity').innerHTML='<option value="all">Todas</option>'+ACTIVITIES.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+ $('statsActivity').innerHTML='<option value="all">Todas las actividades</option>'+ACTIVITIES.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+}
+function renderHome(){
+ const now=today(),m=totalFor('month',now),y=totalFor('year',now);
+ $('monthTotal').textContent=fmt(sum(m));$('yearTotal').textContent=fmt(sum(y));$('monthRecords').textContent=fmt(m.length);$('monthAverage').textContent=fmt(avg(m));
+ $('activityCards').innerHTML=ACTIVITIES.map(a=>{let x=m.filter(r=>r.activity===a.id),goal=Number(goals[a.id]||0),percent=goal?Math.min(100,Math.round(avg(x)/goal*100)):0;return `<div class="card activity"><div class="emoji">${a.emoji}</div><div style="flex:1"><strong>${a.name}</strong><small>${fmt(sum(x))} asistencias este mes · promedio ${fmt(avg(x))}</small>${goal?`<small>Meta promedio: ${goal} (${percent}%)</small>`:''}</div></div>`}).join('');
+ let vals=Array.from({length:12},(_,i)=>sum(records.filter(r=>dateObj(r.date).getFullYear()===dateObj(now).getFullYear()&&dateObj(r.date).getMonth()===i)));
+ drawChart($('homeChart'),vals);
+ let prev=totalFor('month',shiftMonth(now,-1)),diff=changeText(m,prev);
+ $('homeTrend').innerHTML=`Este mes, la asistencia acumulada está <b class="${trendClass(diff)}">${diff==='—'?'sin comparación suficiente':diff+' frente al mes anterior'}</b>.`;
+ renderRecent();
+}
+function renderRecent(){
+ let arr=[...records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ $('recentRows').innerHTML=arr.length?arr.map(r=>`<tr><td>${r.date}</td><td>${activityName(r.activity)}</td><td>${fmt(r.count)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Todavía no hay registros.</td></tr>';
+}
+function shiftMonth(date,delta){let d=dateObj(date);d.setDate(1);d.setMonth(d.getMonth()+delta);return d.toLocaleDateString('en-CA')}
+function renderHistory(){
+ let ref=$('historyDate').value||today(),mode=$('historyMode').value,act=$('historyActivity').value,b=periodBounds(mode,ref);
+ let arr=records.filter(r=>within(r,b)&&(act==='all'||r.activity===act)).sort((a,b)=>b.date.localeCompare(a.date));
+ let d=dateObj(b[0]),prevRef;
+ if(mode==='week'){d.setDate(d.getDate()-7);prevRef=d.toLocaleDateString('en-CA')}
+ if(mode==='month')prevRef=shiftMonth(ref,-1);
+ if(mode==='year'){d.setFullYear(d.getFullYear()-1);prevRef=d.toLocaleDateString('en-CA')}
+ let prev=totalFor(mode,prevRef,act);
+ $('historyTotal').textContent=fmt(sum(arr));$('historyCount').textContent=fmt(arr.length);$('historyAvg').textContent=fmt(avg(arr));
+ let ch=changeText(arr,prev);$('historyChange').textContent=ch;$('historyChange').className='trend '+trendClass(ch);
+ $('historyRows').innerHTML=arr.length?arr.map(r=>`<tr><td>${r.date}</td><td>${activityName(r.activity)}</td><td>${fmt(r.count)}</td><td><button class="secondary" onclick="editRecord('${r.id}')">Editar</button> <button class="danger" onclick="deleteRecord('${r.id}')">Borrar</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">No hay asistencias en este período.</td></tr>';
+}
+function renderStats(){
+ let year=Number($('statsYear').value||dateObj(today()).getFullYear()),act=$('statsActivity').value,cmp=$('statsCompare').value;
+ let monthly=Array.from({length:12},(_,i)=>sum(records.filter(r=>{let d=dateObj(r.date);return d.getFullYear()===year&&d.getMonth()===i&&(act==='all'||r.activity===act)})));
+ drawChart($('statsChart'),monthly);
+ let rows=ACTIVITIES.filter(a=>act==='all'||a.id===act).map(a=>{
+  let curr=records.filter(r=>{let d=dateObj(r.date);return d.getFullYear()===year&&(act==='all'||r.activity===a.id)});
+  let prev=records.filter(r=>{let d=dateObj(r.date);return d.getFullYear()===(cmp==='year'?year-1:year)&&(act==='all'||r.activity===a.id)&&(cmp==='year'||d.getMonth()===dateObj(today()).getMonth()-1)});
+  let trend=cmp==='year'?changeText(curr,prev):'Ver gráfico';
+  return `<tr><td>${a.name}</td><td>${fmt(sum(curr))}</td><td>${fmt(avg(curr))}</td><td class="trend ${trendClass(trend)}">${trend}</td></tr>`;
+ });
+ $('statsRows').innerHTML=rows.join('');
+}
+function drawChart(svg,values){
+ const labels=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],w=700,h=230,left=42,right=12,top=15,bottom=35,max=Math.max(5,...values),plotH=h-top-bottom,plotW=w-left-right;
+ let grid='';for(let i=0;i<4;i++){let y=top+plotH*i/3;grid+=`<line x1="${left}" y1="${y}" x2="${w-right}" y2="${y}" stroke="#e5ebf2"/><text x="${left-8}" y="${y+4}" text-anchor="end" font-size="10" fill="#75869a">${Math.round(max*(1-i/3))}</text>`}
+ let pts=values.map((v,i)=>[left+i*plotW/11,top+plotH-(v/max)*plotH]);
+ let path=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');
+ let circles=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#2878c7"><title>${labels[i]}: ${values[i]}</title></circle>`).join('');
+ let xlabels=labels.map((l,i)=>`<text x="${left+i*plotW/11}" y="${h-10}" text-anchor="middle" font-size="10" fill="#75869a">${l}</text>`).join('');
+ svg.innerHTML=grid+`<path d="${path}" fill="none" stroke="#2878c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`+circles+xlabels;
+}
+function renderGoals(){
+ $('goals').innerHTML=ACTIVITIES.map(a=>`<div class="goal-row"><div><strong>${a.name}</strong><div class="muted" style="font-size:12px">Meta de asistentes por reunión</div></div><input type="number" min="0" step="1" id="goal_${a.id}" value="${goals[a.id]||''}" placeholder="Ej. 50"></div>`).join('');
+}
+function editRecord(id){let r=records.find(x=>x.id===id);if(!r)return;$('activity').value=r.activity;$('date').value=r.date;$('count').value=r.count;$('saveBtn').textContent='Actualizar asistencia';$('attendanceForm').dataset.editId=id;switchTab('registro')}
+function deleteRecord(id){if(!confirm('¿Borrar este registro de asistencia?'))return;records=records.filter(r=>r.id!==id);save();refresh()}
+$('attendanceForm').addEventListener('submit',e=>{
+ e.preventDefault();let activity=$('activity').value,date=$('date').value,count=Number($('count').value),editId=$('attendanceForm').dataset.editId;
+ if(!date||!Number.isInteger(count)||count<0)return;
+ let existing=records.find(r=>r.date===date&&r.activity===activity&&r.id!==editId);
+ if(existing){existing.count=count}else if(editId){let r=records.find(x=>x.id===editId);Object.assign(r,{activity,date,count})}else{records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),activity,date,count})}
+ save();$('attendanceForm').reset();$('date').value=today();delete $('attendanceForm').dataset.editId;$('saveBtn').textContent='Guardar asistencia';$('formMessage').innerHTML='<div class="note">Asistencia guardada correctamente.</div>';refresh();
+});
+$('saveGoals').onclick=()=>{ACTIVITIES.forEach(a=>goals[a.id]=Math.max(0,Number($('goal_'+a.id).value)||0));localStorage.setItem(GOALS,JSON.stringify(goals));$('backupMessage').textContent='Metas guardadas.';renderHome()};
+$('exportBtn').onclick=()=>{let data={app:'Administración de Iglesia',version:1,exportedAt:new Date().toISOString(),records,goals};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='respaldo-iglesia-'+today()+'.json';a.click();URL.revokeObjectURL(url);$('backupMessage').textContent='Respaldo exportado.'};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.records))throw Error();if(!confirm('La importación reemplazará los registros actuales. ¿Continuar?'))return;records=d.records.filter(r=>r.date&&r.activity&&Number.isFinite(Number(r.count)));goals=d.goals||{};save();localStorage.setItem(GOALS,JSON.stringify(goals));refresh();renderGoals();$('backupMessage').textContent='Respaldo importado correctamente.'}catch(err){$('backupMessage').textContent='No se pudo leer el respaldo. Verifica el archivo.'}e.target.value=''};
+function switchTab(tab){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='historial')renderHistory();if(tab==='estadisticas')renderStats();if(tab==='ajustes')renderGoals()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+['historyMode','historyDate','historyActivity'].forEach(id=>$(id).addEventListener('change',renderHistory));
+['statsYear','statsActivity','statsCompare'].forEach(id=>$(id).addEventListener('change',renderStats));
+function refresh(){renderHome();renderHistory();renderStats()}
+fillSelects();$('date').value=today();$('historyDate').value=today();
+let years=new Set([dateObj(today()).getFullYear()]);records.forEach(r=>years.add(dateObj(r.date).getFullYear()));$('statsYear').innerHTML=[...years].sort((a,b)=>b-a).map(y=>`<option>${y}</option>`).join('');
+refresh();renderGoals();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
