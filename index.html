@@ -22,6 +22,12 @@ main{max-width:980px;margin:18px auto;padding:0 14px 35px}
 .stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:5px}
 .section-title{font-size:18px;margin:22px 0 11px}
 .activity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.welcome-card{padding:19px}.welcome-card h2{margin:0;font-size:20px}.welcome-card>p{margin:6px 0 16px}
+.home-main-action{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border-radius:13px;min-height:76px}
+.home-action-icon{font-size:27px;line-height:1}.home-main-action strong,.home-main-action small{display:block}.home-main-action strong{font-size:16px}.home-main-action small{font-size:12px;font-weight:400;opacity:.9;margin-top:3px}.home-arrow{margin-left:auto;font-size:27px}
+.home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}.home-shortcut{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-height:112px;color:var(--ink);cursor:pointer}.home-shortcut span{font-size:24px}.home-shortcut strong{font-size:15px}.home-shortcut small{color:var(--muted);font-size:12px}
+.home-activities{display:grid;grid-template-columns:1fr;gap:9px}.home-activity{display:flex;align-items:center;gap:12px}.home-activity .emoji{font-size:24px;background:#edf4fb;border-radius:12px;width:48px;height:48px;display:grid;place-items:center}.home-activity strong{display:block}.home-activity small{color:var(--muted)}
+.reset-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;border-color:#f0dada}.reset-card p{font-size:12px;margin:5px 0 0}.reset-card .danger{white-space:nowrap}
 .activity{display:flex;align-items:center;gap:12px}.activity .emoji{font-size:25px;background:#edf4fb;border-radius:12px;width:45px;height:45px;display:grid;place-items:center}.activity strong{display:block}.activity small{color:var(--muted)}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label{font-weight:600;font-size:13px;color:#405267;display:block;margin-bottom:6px}
@@ -29,7 +35,7 @@ input,select{width:100%;border:1px solid #cfd9e4;border-radius:10px;padding:12px
 button.primary,.secondary,.danger{border:0;border-radius:10px;padding:11px 15px;font:600 14px system-ui;cursor:pointer}
 .primary{background:var(--blue);color:white}.secondary{background:#eaf1f8;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}
 .full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chart{width:100%;height:230px;display:block}.chart-wrap{overflow:hidden}
+.chart{width:100%;height:260px;display:block}.chart-wrap{overflow:hidden;padding:18px}.stats-intro{background:linear-gradient(135deg,#173b65,#2878c7);color:#fff;border:0;padding:18px;margin-bottom:13px}.stats-intro p{color:#dceafa;margin:5px 0 0;font-size:13px}.stats-filters{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:13px}.week-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.week-chip{background:#f3f7fc;border:1px solid #e2ebf5;border-radius:12px;padding:11px 8px;text-align:center}.week-chip small{display:block;color:var(--muted);font-size:11px}.week-chip strong{display:block;font-size:20px;color:var(--navy);margin-top:3px}.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.chart-heading strong{font-size:16px}.chart-caption{font-size:12px;color:var(--muted);margin:5px 0 10px}.stats-table-card{padding:4px 14px 10px}.stats-table-card table th{padding-top:13px}.stats-table-card table td{font-weight:600}
 .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
 .table-wrap{overflow:auto}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#edf4fb;color:var(--navy);font-size:12px;font-weight:700}
@@ -38,7 +44,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .note{background:#fff8e8;border:1px solid #f2dfb5;color:#75551c;border-radius:12px;padding:11px 13px;font-size:13px;margin:12px 0}
 .empty{color:var(--muted);padding:18px;text-align:center}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
-@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.activity-grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>*:last-child{grid-column:1/-1}.stat strong{font-size:23px}header{padding-top:17px}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.activity-grid{grid-template-columns:1fr}.reset-card{align-items:flex-start;flex-direction:column}.reset-card .danger{width:100%}form{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>*:last-child{grid-column:1/-1}.stat strong{font-size:23px}header{padding-top:17px}}
 </style>
 </head>
 <body>
@@ -54,17 +60,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
 </header>
 <main>
 <section id="inicio" class="view active">
- <div class="grid">
-  <div class="card stat"><small>Asistencias este mes</small><strong id="monthTotal">0</strong></div>
-  <div class="card stat"><small>Asistencias este año</small><strong id="yearTotal">0</strong></div>
-  <div class="card stat"><small>Registros este mes</small><strong id="monthRecords">0</strong></div>
-  <div class="card stat"><small>Promedio por reunión</small><strong id="monthAverage">0</strong></div>
+ <div class="card welcome-card">
+  <h2>¿Qué deseas hacer?</h2>
+  <p class="muted">Administra la asistencia de tus reuniones de manera sencilla.</p>
+  <button class="primary home-main-action" type="button" data-go="registro"><span class="home-action-icon">＋</span><span><strong>Registrar asistencia</strong><small>Guardar la cantidad de personas</small></span><span class="home-arrow">›</span></button>
+  <div class="home-shortcuts">
+   <button class="card home-shortcut" type="button" data-go="historial"><span>🗓️</span><strong>Historial</strong><small>Ver registros anteriores</small></button>
+   <button class="card home-shortcut" type="button" data-go="estadisticas"><span>📊</span><strong>Estadísticas</strong><small>Ver crecimiento semanal</small></button>
+  </div>
  </div>
- <h2 class="section-title">Actividades principales</h2>
- <div class="activity-grid" id="activityCards"></div>
- <h2 class="section-title">Tendencia mensual</h2>
- <div class="card chart-wrap"><div class="muted" style="font-size:13px;margin-bottom:6px">Total de asistencias por mes del año actual</div><svg id="homeChart" class="chart" viewBox="0 0 700 230" role="img" aria-label="Gráfico de asistencias"></svg></div>
- <div id="homeTrend" class="note"></div>
+ <h2 class="section-title">Actividades</h2>
+ <div class="home-activities" id="activityCards"></div>
+ <div class="card reset-card">
+  <div><strong>Reiniciar datos</strong><p class="muted">Borra todos los registros y las metas guardadas en este dispositivo.</p></div>
+  <button class="danger" id="resetDataBtn" type="button">Borrar datos</button>
+ </div>
 </section>
 
 <section id="registro" class="view">
@@ -100,17 +110,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
 </section>
 
 <section id="estadisticas" class="view">
- <h2 class="section-title" style="margin-top:4px">Estadísticas y crecimiento</h2>
- <div class="filters card">
+ <div class="card stats-intro"><h2 style="margin:0;font-size:20px">Estadísticas de asistencia</h2><p>Observa cómo se comporta la asistencia semana a semana y compara tus actividades.</p></div>
+ <div class="filters stats-filters">
   <div><label for="statsYear">Año</label><select id="statsYear"></select></div>
   <div><label for="statsMonth">Mes de la gráfica</label><select id="statsMonth"><option value="0">Enero</option><option value="1">Febrero</option><option value="2">Marzo</option><option value="3">Abril</option><option value="4">Mayo</option><option value="5">Junio</option><option value="6">Julio</option><option value="7">Agosto</option><option value="8">Septiembre</option><option value="9">Octubre</option><option value="10">Noviembre</option><option value="11">Diciembre</option></select></div>
   <div><label for="statsActivity">Actividad</label><select id="statsActivity"><option value="all">Todas las actividades</option></select></div>
   <div><label for="statsCompare">Comparar</label><select id="statsCompare"><option value="month">Mes anterior</option><option value="year">Año anterior</option></select></div>
  </div>
- <div class="card chart-wrap"><strong>Asistencia por semana del mes</strong><div class="muted" style="font-size:12px;margin:5px 0 8px">Cada punto es el total de esa semana, sin acumular las semanas anteriores.</div><svg id="statsChart" class="chart" viewBox="0 0 700 290" style="height:290px"></svg></div>
+ <div class="week-summary" id="weekSummary"></div>
+ <div class="card chart-wrap"><div class="chart-heading"><strong>Asistencia por semana</strong><span class="pill">Comparación independiente</span></div><div class="chart-caption">Cada barra muestra el total de esa semana. No se acumula con la semana anterior.</div><svg id="statsChart" class="chart" viewBox="0 0 700 300" style="height:300px"></svg></div>
  <h2 class="section-title">Resumen por actividad</h2>
- <div class="card table-wrap"><table><thead><tr><th>Actividad</th><th>Total</th><th>Promedio</th><th>Tendencia</th></tr></thead><tbody id="statsRows"></tbody></table></div>
- <div class="note">La gráfica muestra la cantidad de asistencias de cada semana por separado. Al elegir “Todas las actividades”, suma las reuniones registradas dentro de cada semana; no representa personas únicas.</div>
+ <div class="card table-wrap stats-table-card"><table><thead><tr><th>Actividad</th><th>Total</th><th>Promedio</th><th>Tendencia</th></tr></thead><tbody id="statsRows"></tbody></table></div>
+ <div class="note">Nota: las cifras representan asistencias registradas, no personas únicas. Si se seleccionan todas las actividades, se suman las reuniones de cada semana.</div>
 </section>
 
 <section id="ajustes" class="view">
@@ -169,14 +180,7 @@ function fillSelects(){
  $('statsActivity').innerHTML='<option value="all">Todas las actividades</option>'+ACTIVITIES.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
 }
 function renderHome(){
- const now=today(),m=totalFor('month',now),y=totalFor('year',now);
- $('monthTotal').textContent=fmt(sum(m));$('yearTotal').textContent=fmt(sum(y));$('monthRecords').textContent=fmt(m.length);$('monthAverage').textContent=fmt(avg(m));
- $('activityCards').innerHTML=ACTIVITIES.map(a=>{let x=m.filter(r=>r.activity===a.id),goal=Number(goals[a.id]||0),percent=goal?Math.min(100,Math.round(avg(x)/goal*100)):0;return `<div class="card activity"><div class="emoji">${a.emoji}</div><div style="flex:1"><strong>${a.name}</strong><small>${fmt(sum(x))} asistencias este mes · promedio ${fmt(avg(x))}</small>${goal?`<small>Meta promedio: ${goal} (${percent}%)</small>`:''}</div></div>`}).join('');
- let vals=Array.from({length:12},(_,i)=>sum(records.filter(r=>dateObj(r.date).getFullYear()===dateObj(now).getFullYear()&&dateObj(r.date).getMonth()===i)));
- drawChart($('homeChart'),vals);
- let prev=totalFor('month',shiftMonth(now,-1)),diff=changeText(m,prev);
- $('homeTrend').innerHTML=`Este mes, la asistencia acumulada está <b class="${trendClass(diff)}">${diff==='—'?'sin comparación suficiente':diff+' frente al mes anterior'}</b>.`;
- renderRecent();
+ $('activityCards').innerHTML=ACTIVITIES.map(a=>`<div class="card home-activity"><div class="emoji">${a.emoji}</div><div><strong>${a.name}</strong><small>Día habitual: ${a.days}</small></div></div>`).join('');
 }
 function renderRecent(){
  let arr=[...records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
@@ -205,6 +209,7 @@ function renderStats(){
   });
   return sum(vals);
  });
+ $('weekSummary').innerHTML=weekly.map((v,i)=>`<div class="week-chip"><small>Semana ${i+1}</small><strong>${fmt(v)}</strong><small>asistencias</small></div>`).join('');
  drawWeeklyChart($('statsChart'),weekly);
  let rows=ACTIVITIES.filter(a=>act==='all'||a.id===act).map(a=>{
   let curr=records.filter(r=>{let d=dateObj(r.date);return d.getFullYear()===year&&(act==='all'||r.activity===a.id)});
@@ -216,21 +221,23 @@ function renderStats(){
 }
 function drawWeeklyChart(svg,values){
  const labels=['Semana 1','Semana 2','Semana 3','Semana 4','Semana 5'];
- const w=700,h=290,left=76,right=18,top=20,bottom=70;
- const max=Math.max(5,...values),plotH=h-top-bottom,plotW=w-left-right;
- let grid='';
+ const w=700,h=300,left=58,right=18,top=22,bottom=58;
+ const max=Math.max(5,...values),plotH=h-top-bottom,plotW=w-left-right,slot=plotW/5,barW=Math.min(72,slot*.56);
+ let parts=`<defs><linearGradient id="weekBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4b9be8"/><stop offset="100%" stop-color="#1d5f9f"/></linearGradient></defs>`;
  for(let i=0;i<5;i++){
   const y=top+plotH*i/4, val=Math.round(max*(1-i/4));
-  grid+=`<line x1="${left}" y1="${y}" x2="${w-right}" y2="${y}" stroke="#e5ebf2"/>`;
-  grid+=`<text x="${left-10}" y="${y+4}" text-anchor="end" font-size="11" fill="#75869a">${val}</text>`;
+  parts+=`<line x1="${left}" y1="${y}" x2="${w-right}" y2="${y}" stroke="#e7edf4" stroke-dasharray="4 5"/>`;
+  parts+=`<text x="${left-11}" y="${y+4}" text-anchor="end" font-size="11" fill="#8291a2">${val}</text>`;
  }
- const pts=values.map((v,i)=>[left+i*plotW/4,top+plotH-(v/max)*plotH]);
- const path=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');
- const marks=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#2878c7"><title>${labels[i]}: ${values[i]} personas</title></circle><text x="${p[0]}" y="${p[1]-11}" text-anchor="middle" font-size="11" font-weight="700" fill="#173b65">${fmt(values[i])}</text>`).join('');
- const xlabels=labels.map((l,i)=>`<text x="${pts[i][0]}" y="${h-43}" text-anchor="middle" font-size="11" fill="#75869a">${l.replace('Semana','Sem.')}</text>`).join('');
- const ytitle=`<text x="17" y="${top+plotH/2}" transform="rotate(-90 17 ${top+plotH/2})" text-anchor="middle" font-size="12" font-weight="700" fill="#405267">Cantidad de personas</text>`;
- const xtitle=`<text x="${left+plotW/2}" y="${h-8}" text-anchor="middle" font-size="12" font-weight="700" fill="#405267">Semanas del mes</text>`;
- svg.innerHTML=grid+`<path d="${path}" fill="none" stroke="#2878c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`+marks+xlabels+ytitle+xtitle;
+ values.forEach((v,i)=>{
+  const x=left+slot*i+(slot-barW)/2, bh=(v/max)*plotH, y=top+plotH-bh;
+  parts+=`<rect x="${x}" y="${top}" width="${barW}" height="${plotH}" rx="10" fill="#f2f6fb"/>`;
+  if(v>0)parts+=`<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="10" fill="url(#weekBar)"/>`;
+  parts+=`<text x="${x+barW/2}" y="${Math.max(top+13,y-9)}" text-anchor="middle" font-size="13" font-weight="700" fill="#173b65">${fmt(v)}</text>`;
+  parts+=`<text x="${x+barW/2}" y="${h-25}" text-anchor="middle" font-size="12" font-weight="600" fill="#64758a">${labels[i]}</text>`;
+ });
+ parts+=`<text x="17" y="${top+plotH/2}" transform="rotate(-90 17 ${top+plotH/2})" text-anchor="middle" font-size="11" font-weight="700" fill="#64758a">Asistencias</text>`;
+ svg.innerHTML=parts;
 }
 function drawChart(svg,values){
  const labels=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],w=700,h=230,left=42,right=12,top=15,bottom=35,max=Math.max(5,...values),plotH=h-top-bottom,plotW=w-left-right;
@@ -253,15 +260,23 @@ $('attendanceForm').addEventListener('submit',e=>{
  if(existing){existing.count=count}else if(editId){let r=records.find(x=>x.id===editId);Object.assign(r,{activity,date,count})}else{records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),activity,date,count})}
  save();$('attendanceForm').reset();$('date').value=today();delete $('attendanceForm').dataset.editId;$('saveBtn').textContent='Guardar asistencia';$('formMessage').innerHTML='<div class="note">Asistencia guardada correctamente.</div>';refresh();
 });
+$('resetDataBtn').onclick=()=>{
+ if(!confirm('¿Seguro que deseas borrar TODOS los registros de asistencia y todas las metas guardadas? Esta acción no se puede deshacer.'))return;
+ if(!confirm('Última confirmación: se eliminarán los datos guardados en este dispositivo. ¿Continuar?'))return;
+ records=[];goals={};localStorage.removeItem(KEY);localStorage.removeItem(GOALS);
+ refresh();renderGoals();$('backupMessage').textContent='Los registros y las metas se reiniciaron.';
+ alert('Los datos se borraron correctamente.');
+};
 $('saveGoals').onclick=()=>{ACTIVITIES.forEach(a=>goals[a.id]=Math.max(0,Number($('goal_'+a.id).value)||0));localStorage.setItem(GOALS,JSON.stringify(goals));$('backupMessage').textContent='Metas guardadas.';renderHome()};
 $('exportBtn').onclick=()=>{let data={app:'Administración de Iglesia',version:1,exportedAt:new Date().toISOString(),records,goals};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='respaldo-iglesia-'+today()+'.json';a.click();URL.revokeObjectURL(url);$('backupMessage').textContent='Respaldo exportado.'};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.records))throw Error();if(!confirm('La importación reemplazará los registros actuales. ¿Continuar?'))return;records=d.records.filter(r=>r.date&&r.activity&&Number.isFinite(Number(r.count)));goals=d.goals||{};save();localStorage.setItem(GOALS,JSON.stringify(goals));refresh();renderGoals();$('backupMessage').textContent='Respaldo importado correctamente.'}catch(err){$('backupMessage').textContent='No se pudo leer el respaldo. Verifica el archivo.'}e.target.value=''};
 function switchTab(tab){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='historial')renderHistory();if(tab==='estadisticas')renderStats();if(tab==='ajustes')renderGoals()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>switchTab(b.dataset.go));
 ['historyMode','historyDate','historyActivity'].forEach(id=>$(id).addEventListener('change',renderHistory));
 ['statsYear','statsMonth','statsActivity','statsCompare'].forEach(id=>$(id).addEventListener('change',renderStats));
-function refresh(){renderHome();renderHistory();renderStats()}
+function refresh(){renderHome();renderRecent();renderHistory();renderStats()}
 fillSelects();$('date').value=today();$('historyDate').value=today();$('statsMonth').value=String(dateObj(today()).getMonth());
 let years=new Set([dateObj(today()).getFullYear()]);records.forEach(r=>years.add(dateObj(r.date).getFullYear()));$('statsYear').innerHTML=[...years].sort((a,b)=>b-a).map(y=>`<option>${y}</option>`).join('');
 refresh();renderGoals();
